@@ -1,0 +1,471 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Medical diagnostic equipment or clinical supply in the QUIRURLAB catalog",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sku": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "brand": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "glucosa",
+            "tiras-puncion",
+            "insumos",
+            "signos-vitales",
+            "respiratoria-pruebas"
+          ]
+        },
+        "categoryLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "shortDescription": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 360
+        },
+        "fullDescription": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 1500
+        },
+        "highlights": {
+          "type": "array",
+          "description": "Up to 6 short clinical highlight strings"
+        },
+        "specs": {
+          "type": "array",
+          "description": "Up to 12 label/value specification pairs"
+        },
+        "includes": {
+          "type": "array",
+          "description": "Up to 12 package content strings"
+        },
+        "unitPriceCop": {
+          "type": "number"
+        },
+        "unitLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "invimaRegistration": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250000
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "variants": {
+          "type": "array",
+          "description": "Up to 20 selectable presentation variants"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "id",
+        "sku",
+        "name",
+        "brand",
+        "category",
+        "categoryLabel",
+        "shortDescription",
+        "fullDescription",
+        "highlights",
+        "specs",
+        "includes",
+        "unitPriceCop",
+        "unitLabel",
+        "invimaRegistration",
+        "imageUrl",
+        "featured",
+        "active",
+        "sortOrder",
+        "variants",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Editable storefront branding, hero copy, contact details, WhatsApp numbers, and volume discount settings",
+      "type": "object",
+      "properties": {
+        "brandAccent": {
+          "type": "string",
+          "maxLength": 16,
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "brandAccentName": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "heroKicker": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "heroHeadline": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 200
+        },
+        "heroSubtitle": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 600
+        },
+        "heroPrimaryCta": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "heroImageUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250000
+        },
+        "featuredProductId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "announcementText": {
+          "type": "string",
+          "maxLength": 220
+        },
+        "legalName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "nit": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40
+        },
+        "taxRegime": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "taxBenefit": {
+          "type": "string",
+          "maxLength": 260
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "schedule": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "primaryWhatsappDisplay": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 40
+        },
+        "primaryWhatsappRaw": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 20,
+          "pattern": "^[0-9]{7,15}$"
+        },
+        "primaryAdvisorLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "secondaryPhoneDisplay": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "secondaryPhoneRaw": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^[0-9]{0,15}$"
+        },
+        "secondaryPhoneLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "whatsappGreeting": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "wholesaleMinUnits": {
+          "type": "number"
+        },
+        "wholesaleDiscountPercent": {
+          "type": "number"
+        },
+        "institutionalMinUnits": {
+          "type": "number"
+        },
+        "institutionalDiscountPercent": {
+          "type": "number"
+        },
+        "caliFreeShippingMinCop": {
+          "type": "number",
+          "description": "Minimum COP order value for free delivery in Cali (default 100000)"
+        },
+        "caliShippingCostCop": {
+          "type": "number",
+          "description": "Delivery fee in Cali for orders below threshold (default 10000)"
+        },
+        "otherCityShippingMinCop": {
+          "type": "number",
+          "description": "Minimum national shipping fee for other cities (default 10000)"
+        },
+        "otherCityShippingMaxCop": {
+          "type": "number",
+          "description": "Maximum national shipping fee for other cities (default 20000)"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "brandAccent",
+        "brandAccentName",
+        "heroKicker",
+        "heroHeadline",
+        "heroSubtitle",
+        "heroPrimaryCta",
+        "heroImageUrl",
+        "featuredProductId",
+        "announcementText",
+        "legalName",
+        "nit",
+        "taxRegime",
+        "taxBenefit",
+        "address",
+        "schedule",
+        "email",
+        "primaryWhatsappDisplay",
+        "primaryWhatsappRaw",
+        "primaryAdvisorLabel",
+        "secondaryPhoneDisplay",
+        "secondaryPhoneRaw",
+        "secondaryPhoneLabel",
+        "whatsappGreeting",
+        "wholesaleMinUnits",
+        "wholesaleDiscountPercent",
+        "institutionalMinUnits",
+        "institutionalDiscountPercent",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "QuoteRequest": {
+      "title": "QuoteRequest",
+      "description": "Customer commercial quote submission containing contact PII, strictly isolated to admin readers",
+      "type": "object",
+      "properties": {
+        "quoteCode": {
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "^COT-QL-[0-9]{6}-[0-9]{4}$"
+        },
+        "clientType": {
+          "type": "string",
+          "enum": ["ips", "laboratorio", "drogueria", "hogar"]
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "organization": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 30
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "deliveryAddress": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "contactPreference": {
+          "type": "string",
+          "enum": ["whatsapp", "llamada", "ambos"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "items": {
+          "type": "array",
+          "description": "Up to 50 quoted line items"
+        },
+        "totalUnits": {
+          "type": "number"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "discountAmount": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "shippingLabel": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "shippingMinCop": {
+          "type": "number"
+        },
+        "shippingMaxCop": {
+          "type": "number"
+        },
+        "grandTotalMinCop": {
+          "type": "number"
+        },
+        "grandTotalMaxCop": {
+          "type": "number"
+        },
+        "tierLabel": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "status": {
+          "type": "string",
+          "enum": ["nuevo", "contactado", "cotizado", "cerrado"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "quoteCode",
+        "clientType",
+        "fullName",
+        "organization",
+        "phone",
+        "email",
+        "city",
+        "notes",
+        "items",
+        "totalUnits",
+        "subtotal",
+        "discountAmount",
+        "total",
+        "tierLabel",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator registry record",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128
+        }
+      },
+      "required": ["email", "role", "createdAt", "createdBy"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable medical product catalog managed exclusively by verified admins"
+    },
+    "/siteConfig/{configId}": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "Publicly readable storefront design, WhatsApp numbers, and business configuration managed exclusively by verified admins"
+    },
+    "/quotes/{quoteId}": {
+      "schema": { "$ref": "#/entities/QuoteRequest" },
+      "description": "Lead quote submissions created by storefront visitors; strictly admin-only read, list, update, and delete to isolate PII"
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Trusted administrator UIDs managed exclusively by existing verified admins"
+    }
+  }
+}

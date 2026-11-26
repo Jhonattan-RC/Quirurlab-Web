@@ -1,0 +1,8 @@
+{
+  "name": "QUIRURLAB S.A.S. — Diagnóstico Clínico y Suministros Médicos",
+  "description": "Distribuidor especializado en equipos de diagnóstico in vitro, sistemas de monitoreo de glucosa OKMeter, signos vitales e insumos clínicos en Cali y toda Colombia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
